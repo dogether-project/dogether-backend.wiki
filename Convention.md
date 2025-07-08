@@ -1,0 +1,63 @@
+# 문서 소개
+백엔드 팀 컨벤션 내용을 정리하는 공간입니다! 앞으로 하나씩 채워갑시다. ☺️
+
+# Code Convention
+## 패키지 구조
+- 패키지 구조는 도메인 기준으로 배치
+  - ex) member.controller
+  - ex) dailytodo.repository
+- 각 도메인 패키지 하위는 레이어드를 기준으로 배치
+  - `controller`
+  - `service`
+  - `repository`
+  - `domain`
+  - `exception`
+  - `util`
+  - `config`
+  - `dto`
+    - `request`
+    - `response`
+- 특정 도메인에 속하지 않는 객체는 `common` 패키지 하위에 배치
+- API 문서 관련 객체는 `docs` 패키지 하위에 위치
+  - `src/docs`
+  - `src/test/docs`
+
+## 객체 네이밍
+- 기본 규칙은 각 객체가 속한 레이어드를 객체 이름 끝에 붙이기
+  - ex) `xxxController`
+  - ex) `xxxService`
+- `util`패키지에 속한 객체는 객체 역할에 맞춰 네이밍
+  - ex) `RandomGenerator`
+- 예외 처리 핸들러 객체는 끝에 `ExceptionHandler` 붙이기
+  - ex) `MemberExceptionHandler`
+
+## Code Style
+- 기본적으로 [Google Java Style Guild](https://google.github.io/styleguide/javaguide.html)를 따름
+  - [Google Java Style Guide 번역본](https://drive.google.com/file/d/1vhtLxi2B0gdPV8qNS8jNsKyZujVPo8PG/view?usp=sharing)
+- 그밖에 팀에서 정한 코드 스타일 컨벤션은 아래 내용 참고
+
+### 애노테이션
+- 애노테이션 순서는 관련도가 높을수록 밑에 배치
+
+```java
+@ToString
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "daily_todo")
+@Entity
+public class DailyTodo extends BaseEntity {
+...
+}
+```
+
+## Logging
+### Logging Level
+- `info` : 개발자가 당장 개입할 필요가 없는 상황에 사용
+  - ex) 데일리 투두 문자열 길이 검증 예외 발생 로깅
+  - ex) 회원 탈퇴 처리 로깅
+- `warn` : 개발자가 당장 개입할 필요는 없지만 예의주시가 필요한 상황에 사용
+  - ex) 인증 실패로 인한 예외 발생 로깅 (악의적인 사용자가 다른 사용자 인증을 지속적으로 시도하는 상황일 수도 있기 때문에)
+  - ex) 특정 로직 실행 시간 측정 (종종 실행 시간이 너무 느린 로직이 발생할 경우)
+- `error` : 개발자의 즉시 개입이 필요한 상황에 사용
+  - ex) 푸시 알림 전송 실패 로깅
+  - ex) DB 작업 실패 로깅

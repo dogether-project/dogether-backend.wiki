@@ -46,16 +46,24 @@
   - ex) member.controller
   - ex) dailytodo.repository
 - 각 도메인 패키지 하위는 레이어드를 기준으로 배치
-  - `controller`
-  - `service`
-  - `repository`
-  - `domain`
-  - `exception`
-  - `util`
-  - `config`
-  - `dto`
-    - `request`
-    - `response`
+```
+- controller
+  - v0
+    - dto
+      - request
+      - response
+  - v1
+- service
+  - dto
+    - request
+    - response
+- repository
+- domain
+- exception
+  - handler
+- util
+- config
+```
 - 특정 도메인에 속하지 않는 객체는 `common` 패키지 하위에 배치
 - API 문서 관련 객체는 `docs` 패키지 하위에 위치
   - `src/docs`
@@ -69,6 +77,13 @@
   - ex) `RandomGenerator`
 - 예외 처리 핸들러 객체는 끝에 `ExceptionHandler` 붙이기
   - ex) `MemberExceptionHandler`
+- `controller` 객체 네이밍은 버전 명시
+  - ex) `member.controller.MemberControllerV0`
+- `controller.dto.request` & `controller.dto.response` 내부 객체는 네이밍은 컨트롤러 메서드 이름 + + "Api" + dto 타입 + API 버전으로 명명
+  - ex) `member.controller.dto.request.SaveMemberApiRequestV0`
+- `service.dto.request`와 `service.dto.response` 내부 객체 네이밍은 서비스 메서드 이름 + dto 타입 + "Dto"로 명명
+  - ex) `member.service.dto.request.SaveMemberRequestDto`
+  - ex) `member.service.dto.response.SaveMemberResponseDto`
 
 ## Code Style
 - 기본적으로 [Google Java Style Guild](https://google.github.io/styleguide/javaguide.html)를 따름
